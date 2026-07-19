@@ -1,0 +1,324 @@
+`<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, My Love</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ffb3c1;
+            --dark: #2b2d42;
+            --glass: rgba(255, 255, 255, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0f0c29;
+            background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e);
+            color: white;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Loading Screen */
+        #loader {
+            height: 100vh;
+            width: 100%;
+            position: fixed;
+            z-index: 999;
+            background: #0f0c29;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            transition: opacity 1s ease;
+        }
+
+        /* Scroll Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: var(--primary);
+            z-index: 1000;
+            width: 0%;
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Typography */
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        p {
+            font-size: clamp(1rem, 4vw, 1.2rem);
+            font-weight: 300;
+            line-height: 1.8;
+            color: var(--secondary);
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        /* Photo Gallery - Polaroid Style */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 15px 15px 40px 15px;
+            transform: rotate(-3deg);
+            transition: all 0.5s ease;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .polaroid:nth-child(even) {
+            transform: rotate(3deg);
+        }
+
+        .polaroid:hover {
+            transform: scale(1.05) rotate(0deg);
+            z-index: 10;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            filter: sepia(20%);
+        }
+
+        .polaroid-text {
+            color: #333;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            margin-top: 15px;
+            font-size: 1.1rem;
+        }
+
+        /* Floating Hearts Animation */
+        .heart {
+            position: fixed;
+            font-size: 20px;
+            color: var(--primary);
+            user-select: none;
+            pointer-events: none;
+            z-index: -1;
+            animation: float 10s linear infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Floating Action Button */
+        .music-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        /* Letter Styling */
+        #typing-text {
+            border-right: 2px solid var(--primary);
+            white-space: pre-wrap;
+        }
+
+        /* Mobile specific adjustments */
+        @media (max-width: 768px) {
+            .glass-card { padding: 20px; }
+            section { padding: 60px 15px; }
+        }
+    </style>
+</head>
+<body onload="init()">
+
+    <div id="loader">
+        <h2 style="font-family: 'Playfair Display'; margin-bottom: 20px;">Ready for a surprise?</h2>
+        <button onclick="startExperience()" style="padding: 12px 30px; border-radius: 25px; border: none; background: var(--primary); color: white; cursor: pointer; font-weight: bold;">OPEN YOUR HEART</button>
+    </div>
+
+    <div class="progress-bar" id="bar"></div>
+
+    <div class="music-control" onclick="toggleMusic()">
+        <span id="music-icon">🎵</span>
+    </div>
+
+    <!-- Replace with a romantic background song link if you have one -->
+    <audio id="bg-music" loop>
+        <source src="https://www.chosic.com/wp-content/uploads/2021/07/Rainy-Day.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- SECTION 1: HERO -->
+    <section id="hero">
+        <div class="container">
+            <h1 class="reveal">To the one who holds <br><span style="color: var(--primary);">my heart.</span></h1>
+            <p class="reveal">Happy Birthday, beautiful. Today is all about you.</p>
+            <div style="margin-top: 30px;" class="reveal">↓ Scroll into our story</div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: THE MESSAGE -->
+    <section id="letter">
+        <div class="container">
+            <div class="glass-card">
+                <h2 style="font-family: 'Playfair Display'; font-size: 2rem; margin-bottom: 20px;">My Dearest [Her Name],</h2>
+                <div id="typing-text" style="text-align: left; font-size: 1.1rem; min-height: 200px;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: MOMENTS (PHOTOS) -->
+    <section id="moments">
+        <div class="container">
+            <h2 class="reveal" style="font-family: 'Playfair Display'; font-size: 3rem; margin-bottom: 10px;">Our Little Moments</h2>
+            <p class="reveal">Every second with you is a memory I treasure.</p>
+            
+            <div class="photo-grid">
+                <!-- PHOTO 1 -->
+                <div class="polaroid reveal">
+                    <img src="`C:\Users\ankur\Desktop\picture\`IMG20210216124449-01" alt="When we first met">
+                    <p class="polaroid-text">The day my world changed ✨</p>
+                </div>
+                <!-- PHOTO 2 -->
+                <div class="polaroid reveal">
+                    <img src="`C:\Users\ankur\Desktop\picture\`IMG_20260127_142930247_HDR" alt="`A special trip">
+                    <p class="polaroid-text">That laugh I fell for ❤️</p>
+                </div>
+                <!-- PHOTO 3 -->
+                <div class="polaroid reveal">
+                    <img src="`C:\Users\ankur\Desktop\picture\`IMG_3879" alt="our favourite moments">
+                    <p class="polaroid-text">Forever adventuring with you 🌎</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: THE WISH -->
+    <section id="wish">
+        <div class="container">
+            <div class="glass-card reveal">
+                <h1 style="font-size: clamp(2rem, 10vw, 4rem);">I Love You.</h1>
+                <p>To the moon, the stars, and back again. May this year be as incredible as you are.</p>
+                <div style="font-size: 3rem; margin-top: 20px;">🎂✨🥂</div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Start Experience
+        function startExperience() {
+            document.getElementById('loader').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('loader').style.display = 'none';
+                typeWriter();
+                document.getElementById('bg-music').play();
+            }, 1000);
+        }
+
+        // Music Toggle
+        let playing = true;
+        function toggleMusic() {
+            const music = document.getElementById('bg-music');
+            if (playing) {
+                music.pause();
+                document.getElementById('music-icon').innerText = '🔇';
+            } else {
+                music.play();
+                document.getElementById('music-icon').innerText = '🎵';
+            }
+            playing = !playing;
+        }
+
+        // Progress Bar
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("bar").style.width = scrolled + "%";
+        };
+
+        // ScrollReveal Config
+        ScrollReveal().reveal('.reveal', {
+            distance: '50px',
+            duration: 1500,
+            easing: 'cubic-bezier(0.5, 0, 0, 1)',
+            interval: 200
+        });
+
+        // Typing Effect
+        const text = "From the moment you walked into my life, everything became brighter. Your smile is my favorite view, and your happiness is my only mission. \n\nYou aren't just my girlfriend; you're my best friend and my home. Today, I want to remind you how deeply you are loved. Happy Birthday, my queen.";
+        let i = 0;
+        function typeWriter() {
+            if (i < text.length) {
+                document.getElementById("typing-text").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 40);
+            }
+        }
+
+        // Floating Hearts Generator
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 7 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 10000);
+        }
+        setInterval(createHeart, 500);
+
+    </script>
+</body>
+</html>
